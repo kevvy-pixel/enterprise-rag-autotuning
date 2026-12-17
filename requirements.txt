@@ -1,0 +1,2 @@
+requests==2.31.0
+optuna==4.5.0

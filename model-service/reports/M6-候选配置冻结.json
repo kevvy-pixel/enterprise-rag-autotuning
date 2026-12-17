@@ -1,0 +1,53 @@
+{
+  "baseline": {
+    "precision": "fp16",
+    "execution": "eager",
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 1024
+  },
+  "candidates": [
+    {
+      "precision": "gptq_int8",
+      "kernel": "gptq_marlin",
+      "execution": "eager",
+      "max_num_seqs": 12,
+      "max_num_batched_tokens": 2048,
+      "checkpoint": "Qwen/Qwen3-1.7B-GPTQ-Int8",
+      "revision": "382fed3fa21d1a7e837b42a500564a0c4be4f060"
+    },
+    {
+      "precision": "fp16",
+      "execution": "cuda_graph",
+      "max_num_seqs": 8,
+      "max_num_batched_tokens": 2048
+    }
+  ],
+  "shared": {
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.65,
+    "prefix_cache": false,
+    "chunked_prefill": true,
+    "temperature": 0,
+    "max_output_tokens": 256,
+    "rag_chunk_size": 320,
+    "rag_overlap": 32,
+    "rag_query_count": 1,
+    "rag_rerank": false,
+    "rag_top_k": 8,
+    "worker": 6
+  },
+  "validation": {
+    "concurrency": [
+      10,
+      20
+    ],
+    "questions_per_group": 100,
+    "seeds": [
+      4060,
+      4061,
+      4062
+    ],
+    "full_p95_slo_seconds": 20,
+    "failure_rate_slo": 0.05
+  }
+}

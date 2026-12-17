@@ -1,0 +1,4 @@
+services:
+  worker:
+    environment:
+      CELERY_WORKER_AMOUNT: "6"
